@@ -1,26 +1,68 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg-primary: #eef1f5;
+  --bg-secondary: #e4e8ef;
+  --bg-nav: rgba(228, 232, 239, 0.97);
+  --text-primary: #0a1628;
+  --text-secondary: #2d3f55;
+  --text-muted: #4a6080;
+  --border-color: #c8d0dc;
+  --gold: #e8b84b;
+  --gold-hover: #d4a43a;
+  --card-bg: #e8ecf2;
+  --card-border: #c8d0dc;
+  --table-header-bg: rgba(232, 184, 75, 0.08);
+  --hero-bg-from: #dde3ec;
+  --hero-bg-to: #e4e8ef;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root.dark {
+  --bg-primary: #0a1628;
+  --bg-secondary: #112240;
+  --bg-nav: rgba(10, 22, 40, 0.97);
+  --text-primary: #ffffff;
+  --text-secondary: #8a9bb0;
+  --text-muted: #8a9bb0;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --gold: #e8b84b;
+  --gold-hover: #f5d07a;
+  --card-bg: #112240;
+  --card-border: rgba(255, 255, 255, 0.07);
+  --table-header-bg: rgba(232, 184, 75, 0.08);
+  --hero-bg-from: #0a1628;
+  --hero-bg-to: #112240;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+*, *::before, *::after {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200px 0;
+  }
+  100% {
+    background-position: calc(200px + 100%) 0;
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  animation: shimmer 1.5s infinite linear;
+  background-image: linear-gradient(
+    90deg,
+    var(--border-color) 0%,
+    rgba(232, 184, 75, 0.15) 50%,
+    var(--border-color) 100%
+  );
+  background-size: 200px 100%;
+  background-repeat: no-repeat;
 }
